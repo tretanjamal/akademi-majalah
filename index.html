@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akademi Majalah Sekolah - UPTD SMPN 2 Robatal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome CDN for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#095186',
+                            900: '#0c2a4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .active-tab {
+            background-color: #0284c7;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.3);
+        }
+        .active-subtab {
+            background-color: #095186;
+            color: white;
+        }
+        .rule-grid {
+            background-size: 33.33% 33.33%;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.6) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.6) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <header class="bg-brand-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-brand-500 p-2.5 rounded-xl text-white flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-newspaper text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight">Akademi Jurnalistik & Majalah Sekolah</h1>
+                    <p class="text-xs text-brand-100">UPTD SMPN 2 Robatal - Media Pembelajaran Interaktif</p>
+                </div>
+            </div>
+            
+            <nav class="flex flex-wrap gap-2 text-xs sm:text-sm font-semibold">
+                <button id="nav-writing" onclick="switchTab('writing')" class="tab-btn active-tab px-3 py-2 rounded-lg transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-pen-nib"></i> Modul 1: Penulisan
+                </button>
+                <button id="nav-photo" onclick="switchTab('photo')" class="tab-btn text-slate-300 hover:text-white hover:bg-brand-700 px-3 py-2 rounded-lg transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-camera"></i> Modul 2: Fotografi
+                </button>
+                <button id="nav-cover" onclick="switchTab('cover')" class="tab-btn text-slate-300 hover:text-white hover:bg-brand-700 px-3 py-2 rounded-lg transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-palette"></i> Modul 3: Desain Sampul
+                </button>
+                <button id="nav-workflow" onclick="switchTab('workflow')" class="tab-btn text-slate-300 hover:text-white hover:bg-brand-700 px-3 py-2 rounded-lg transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-list-check"></i> Modul 4: Alur Redaksi
+                </button>
+                <button id="nav-quiz" onclick="switchTab('quiz')" class="tab-btn text-slate-300 hover:text-white hover:bg-brand-700 px-3 py-2 rounded-lg transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-award"></i> Modul 5: Evaluasi
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+
+        <section id="tab-writing" class="tab-content space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900">Modul 1: Teknik Penulisan Majalah Sekolah</h2>
+                        <p class="text-slate-600 text-sm">Pelajari cara menulis Berita, Puisi, Pantun, Cerpen, dan Artikel Feature secara interaktif.</p>
+                    </div>
+                </div>
+
+                <!-- Sub-Navigation for Writing -->
+                <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3 mb-6">
+                    <button id="subnav-berita" onclick="switchWritingSubTab('berita')" class="writing-sub-btn active-subtab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                        <i class="fa-solid fa-newspaper mr-1.5"></i> Berita & Reportase
+                    </button>
+                    <button id="subnav-puisi" onclick="switchWritingSubTab('puisi')" class="writing-sub-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                        <i class="fa-solid fa-feather mr-1.5"></i> Penulisan Puisi
+                    </button>
+                    <button id="subnav-pantun" onclick="switchWritingSubTab('pantun')" class="writing-sub-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                        <i class="fa-solid fa-comments mr-1.5"></i> Penulisan Pantun
+                    </button>
+                    <button id="subnav-cerpen" onclick="switchWritingSubTab('cerpen')" class="writing-sub-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                        <i class="fa-solid fa-book-open mr-1.5"></i> Penulisan Cerpen
+                    </button>
+                    <button id="subnav-artikel" onclick="switchWritingSubTab('artikel')" class="writing-sub-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                        <i class="fa-solid fa-align-left mr-1.5"></i> Artikel & Feature
+                    </button>
+                </div>
+
+                <!-- SUBTAB 1: BERITA & REPORTASE -->
+                <div id="writing-sub-berita" class="writing-sub-content space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3">
+                            <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-cubes text-brand-600"></i> Formula 5W + 1H Berita
+                            </h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Setiap berita jurnalistik harus memuat 6 unsur dasar agar informasi akurat dan jelas bagi pembaca.
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <div class="bg-white p-2.5 rounded-lg border border-slate-200 font-semibold text-slate-700"><span class="text-brand-600 font-bold">What:</span> Peristiwa apa</div>
+                                <div class="bg-white p-2.5 rounded-lg border border-slate-200 font-semibold text-slate-700"><span class="text-brand-600 font-bold">Who:</span> Siapa yang terlibat</div>
+                                <div class="bg-white p-2.5 rounded-lg border border-slate-200 font-semibold text-slate-700"><span class="text-brand-600 font-bold">When:</span> Kapan terjadi</div>
+                                <div class="bg-white p-2.5 rounded-lg border border-slate-200 font-semibold text-slate-700"><span class="text-brand-600 font-bold">Where:</span> Di mana lokasi</div>
+                                <div class="bg-white p-2.5 rounded-lg border border-slate-200 font-semibold text-slate-700"><span class="text-brand-600 font-bold">Why:</span> Mengapa terjadi</div>
+                                <div class="bg-white p-2.5 rounded-lg border border-slate-200 font-semibold text-slate-700"><span class="text-brand-600 font-bold">How:</span> Bagaimana jalannya</div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive News Analysis -->
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3">
+                            <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-magnifying-glass text-brand-600"></i> Latihan Analisis Unsur 5W+1H
+                            </h3>
+                            <p class="text-xs text-slate-600">Klik frasa berwarna pada contoh berita 2 paragraf di bawah ini untuk melihat unsurnya:</p>
+                            
+                            <div class="bg-white p-4 rounded-xl border border-slate-300 text-xs sm:text-sm leading-relaxed space-y-3">
+                                <p>
+                                    <span onclick="check5W('who', 'Tim Jurnalistik UPTD SMPN 2 Robatal')" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-1.5 py-0.5 rounded cursor-pointer font-medium">Tim Jurnalistik UPTD SMPN 2 Robatal</span> 
+                                    berhasil mempublikasikan 
+                                    <span onclick="check5W('what', 'Edisi Perdana Majalah Sekolah Digital')" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-1.5 py-0.5 rounded cursor-pointer font-medium">Edisi Perdana Majalah Sekolah Digital</span> 
+                                    pada 
+                                    <span onclick="check5W('when', 'Senin, 18 Mei 2026')" class="bg-amber-100 hover:bg-amber-200 text-amber-800 px-1.5 py-0.5 rounded cursor-pointer font-medium">Senin, 18 Mei 2026</span> 
+                                    di 
+                                    <span onclick="check5W('where', 'Aula Utama UPTD SMPN 2 Robatal')" class="bg-purple-100 hover:bg-purple-200 text-purple-800 px-1.5 py-0.5 rounded cursor-pointer font-medium">Aula Utama UPTD SMPN 2 Robatal</span>.
+                                    Peluncuran majalah ini bertujuan untuk 
+                                    <span onclick="check5W('why', 'wadah kreativitas serta pengembangan literasi seluruh siswa')" class="bg-rose-100 hover:bg-rose-200 text-rose-800 px-1.5 py-0.5 rounded cursor-pointer font-medium">wadah kreativitas serta pengembangan literasi seluruh siswa</span>.
+                                </p>
+                                <p>
+                                    <span onclick="check5W('how', 'Acara diawali dengan penampilan tari tradisional, pemotongan pita simbolis oleh Kepala Sekolah, serta demonstrasi pembacaan majalah digital melalui tablet siswa')" class="bg-teal-100 hover:bg-teal-200 text-teal-800 px-1.5 py-0.5 rounded cursor-pointer font-medium">Acara diawali dengan penampilan tari tradisional, pemotongan pita simbolis oleh Kepala Sekolah, serta demonstrasi pembacaan majalah digital melalui tablet siswa</span>. 
+                                    Kegiatan ini mendapat apresiasi hangat dari seluruh bapak/ibu guru dan antusiasme tinggi dari para peserta didik.
+                                </p>
+                            </div>
+
+                            <div id="writing-feedback" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUBTAB 2: PUISI -->
+                <div id="writing-sub-puisi" class="writing-sub-content space-y-6 hidden">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
+                            <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-wand-magic-sparkles text-brand-600"></i> Simulator Pembuat Bait Puisi
+                            </h3>
+                            <p class="text-xs text-slate-600">Pilih tema dan jenis diksi/majas untuk menyusun bait puisi secara otomatis:</p>
+                            
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Tema Puisi:</label>
+                                    <select id="poem-theme" onchange="generatePoem()" class="w-full text-xs p-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500">
+                                        <option value="sekolah">Kehidupan Sekolah (SMPN 2 Robatal)</option>
+                                        <option value="guru">Pengabdian Guru</option>
+                                        <option value="sahabat">Persahabatan Siswa</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Diksi & Nuansa Rasa:</label>
+                                    <select id="poem-diction" onchange="generatePoem()" class="w-full text-xs p-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500">
+                                        <option value="pagi">Pagi & Harapan ("Mentari pagi", "Angin berbisik")</option>
+                                        <option value="semangat">Semangat & Perjuangan ("Langkah berani", "Pelita ilmu")</option>
+                                        <option value="kenangan">Kenangan & Kebersamaan ("Tawa ceria", "Jejak emas")</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="p-3 bg-brand-50 text-brand-900 rounded-lg text-xs leading-relaxed border border-brand-100">
+                                <i class="fa-solid fa-lightbulb text-brand-600 mr-1"></i> <strong>Tips Puisi:</strong> Gunakan diksi kiasan (majas) seperti personifikasi (benda mati seolah hidup) dan metafora untuk memberikan daya sentuh emosional.
+                            </div>
+                        </div>
+
+                        <!-- Live Poem Preview -->
+                        <div class="bg-slate-900 text-slate-100 p-6 rounded-xl space-y-4 flex flex-col justify-between shadow-md">
+                            <div>
+                                <span class="bg-brand-500 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pratinjau Karya Puisi</span>
+                                <h4 id="poem-title" class="font-bold text-lg text-amber-300 mt-2 mb-3">"Langkah di SMPN 2 Robatal"</h4>
+                                <div id="poem-body" class="italic text-slate-300 text-xs sm:text-sm leading-relaxed space-y-2 border-l-2 border-amber-400 pl-4 py-1">
+                                    <!-- Dynamic content initialized via JS -->
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 border-t border-slate-800 pt-3">
+                                Karya Redaksi Siswa • Rubrik Sastra & Budaya
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUBTAB 3: PANTUN -->
+                <div id="writing-sub-pantun" class="writing-sub-content space-y-6 hidden">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3">
+                            <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-scroll text-brand-600"></i> Stuktur Utama Pantun
+                            </h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Pantun adalah puisi lama Indonesia. Setiap bait terdiri atas 4 baris dengan rima akhir <strong>A-B-A-B</strong>.
+                            </p>
+                            <div class="space-y-2 text-xs">
+                                <div class="p-2.5 bg-amber-50 rounded-lg border border-amber-200">
+                                    <strong class="text-amber-800">Baris 1 & 2: Sampiran</strong>
+                                    <p class="text-slate-600 mt-0.5">Pengantar berupa gambaran alam/lingkungan sekitar.</p>
+                                </div>
+                                <div class="p-2.5 bg-emerald-50 rounded-lg border border-emerald-200">
+                                    <strong class="text-emerald-800">Baris 3 & 4: Isi</strong>
+                                    <p class="text-slate-600 mt-0.5">Pesan utama (nasihat, motivasi belajar, atau humor).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pantun Game -->
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
+                            <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-gamepad text-brand-600"></i> Game Melengkapi Rima Pantun
+                            </h3>
+                            <div class="bg-white p-4 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium space-y-1">
+                                <p class="text-slate-600 italic">Pohon kelapa tumbuh di pantai,</p>
+                                <p class="text-slate-600 italic">Membeli buah manis rambutan.</p>
+                                <p class="text-brand-700 font-bold">Belajar giat di SMPN 2 Robatal agar pandai,</p>
+                                <p class="text-slate-400 border-b-2 border-dashed border-slate-400 pb-1">Lengkapi baris ke-4 ber-rima A-B-A-B: [ ... ]</p>
+                            </div>
+
+                            <div class="space-y-2">
+                                <button onclick="checkPantunOption(1)" class="w-full text-left p-2.5 bg-white hover:bg-brand-50 border border-slate-300 rounded-lg text-xs font-semibold transition-all flex items-center justify-between">
+                                    <span>A. Untuk meraih masa depan berprestasi.</span>
+                                    <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                                </button>
+                                <button onclick="checkPantunOption(2)" class="w-full text-left p-2.5 bg-white hover:bg-brand-50 border border-slate-300 rounded-lg text-xs font-semibold transition-all flex items-center justify-between">
+                                    <span>B. Membawa piala kejuaraan bersama teman.</span>
+                                    <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                                </button>
+                            </div>
+
+                            <div id="pantun-game-feedback" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUBTAB 4: CERPEN -->
+                <div id="writing-sub-cerpen" class="writing-sub-content space-y-6 hidden">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
+                            <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-diagram-project text-brand-600"></i> Generator Outline Cerpen Sekolah
+                            </h3>
+                            <p class="text-xs text-slate-600">Buat alur cerita pendek (cerpen) menarik khusus tema sekolah:</p>
+                            
+                            <div class="space-y-3 text-xs">
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">Nama Tokoh Utama:</label>
+                                    <input type="text" id="story-hero" placeholder="Contoh: Budi / Siti" value="Siswa SMPN 2 Robatal" class="w-full p-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">Pilih Konflik Cerita:</label>
+                                    <select id="story-conflict" class="w-full p-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500">
+                                        <option value="buku">Buku Catatan Penting Hilang Jelang Ujian</option>
+                                        <option value="lomba">Rasa Insecure Mewakili Sekolah dalam Lomba</option>
+                                        <option value="salahpaham">Kesalahpahaman Antar Sahabat Sebangku</option>
+                                    </select>
+                                </div>
+                                <button onclick="generateStoryOutline()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-2.5 rounded-lg transition-all text-xs">
+                                    Buat Kerangka Cerpen
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Story Outline Output -->
+                        <div id="story-outline-result" class="bg-white p-5 rounded-xl border border-brand-200 shadow-sm space-y-3 hidden">
+                            <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-list-ol text-brand-600"></i> Alur Cerita Pendek
+                            </h4>
+                            <div id="story-outline-text" class="text-xs text-slate-700 leading-relaxed space-y-2">
+                                <!-- Dynamic content -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUBTAB 5: ARTIKEL -->
+                <div id="writing-sub-artikel" class="writing-sub-content space-y-6 hidden">
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
+                        <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-newspaper text-brand-600"></i> Penulisan Artikel & Feature Majalah
+                        </h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Artikel feature adalah tulisan khas majalah yang menyajikan informasi secara mendalam, santai, dan komunikatif. Berbeda dari berita keras (hard news), artikel feature lebih fleksibel.
+                        </p>
+                        <div class="grid sm:grid-cols-3 gap-3 text-xs">
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <strong class="text-brand-600 font-bold block mb-1">1. Judul Menarik</strong>
+                                Gunakan judul yang menggugah rasa ingin tahu pembaca.
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <strong class="text-brand-600 font-bold block mb-1">2. Teras (Lead) Humanis</strong>
+                                Awali cerita dengan kisah nyata atau kutipan inspiratif.
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <strong class="text-brand-600 font-bold block mb-1">3. Penutup Berkesan</strong>
+                                Berikan kesimpulan atau pesan moral yang membekas.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="tab-photo" class="tab-content space-y-6 hidden">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Modul 2: Fotografi Jurnalistik & Composition Simulator</h2>
+                    <p class="text-slate-600 text-sm">Pelajari berbagai contoh komposisi foto jurnalistik dan buat caption foto yang baik.</p>
+                </div>
+
+                <!-- Composition selector buttons -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                    <button id="btn-comp-thirds" onclick="selectComposition('thirds')" class="comp-btn bg-brand-600 text-white p-3 rounded-xl text-xs font-bold transition-all text-center flex flex-col items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-border-all text-base"></i> Aturan Sepertiga
+                    </button>
+                    <button id="btn-comp-leading" onclick="selectComposition('leading')" class="comp-btn bg-slate-100 hover:bg-slate-200 text-slate-700 p-3 rounded-xl text-xs font-bold transition-all text-center flex flex-col items-center gap-1.5">
+                        <i class="fa-solid fa-lines-leaning text-base"></i> Garis Pengarah
+                    </button>
+                    <button id="btn-comp-framing" onclick="selectComposition('framing')" class="comp-btn bg-slate-100 hover:bg-slate-200 text-slate-700 p-3 rounded-xl text-xs font-bold transition-all text-center flex flex-col items-center gap-1.5">
+                        <i class="fa-solid fa-crop-simple text-base"></i> Bingkai Alami
+                    </button>
+                    <button id="btn-comp-symmetry" onclick="selectComposition('symmetry')" class="comp-btn bg-slate-100 hover:bg-slate-200 text-slate-700 p-3 rounded-xl text-xs font-bold transition-all text-center flex flex-col items-center gap-1.5">
+                        <i class="fa-solid fa-arrows-split-up-and-left text-base"></i> Simetri & Keseimbangan
+                    </button>
+                    <button id="btn-comp-closeup" onclick="selectComposition('closeup')" class="comp-btn bg-slate-100 hover:bg-slate-200 text-slate-700 p-3 rounded-xl text-xs font-bold transition-all text-center flex flex-col items-center gap-1.5">
+                        <i class="fa-solid fa-magnifying-glass-plus text-base"></i> Fokus Detail (Close-Up)
+                    </button>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Photo Canvas Box -->
+                    <div class="space-y-3">
+                        <div class="relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-700 aspect-video shadow-md">
+                            <img id="photo-sample" src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80" alt="Sample Photography" class="w-full h-full object-cover">
+                            
+                            <!-- Rule of Thirds Grid Overlay -->
+                            <div id="grid-overlay" class="absolute inset-0 rule-grid pointer-events-none"></div>
+
+                            <!-- Animated Focal Point Marker -->
+                            <div id="focal-point-marker" class="absolute w-8 h-8 -ml-4 -mt-4 border-2 border-yellow-400 rounded-full animate-ping pointer-events-none" style="top: 33%; left: 33%;"></div>
+
+                            <!-- Top Badge -->
+                            <div class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-md text-white text-[11px] font-bold px-3 py-1 rounded-full border border-slate-700">
+                                <i class="fa-solid fa-camera mr-1 text-brand-400"></i> <span id="comp-badge">Aturan Sepertiga (Thirds)</span>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center text-xs">
+                            <button onclick="toggleGrid()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-table-cells"></i> <span id="grid-btn-text">Sembunyikan Grid</span>
+                            </button>
+                            <span id="comp-photo-title" class="font-bold text-slate-700">Siswa Belajar Mandiri di Perpustakaan</span>
+                        </div>
+                    </div>
+
+                    <!-- Visual Analysis & Caption Practice -->
+                    <div class="space-y-4">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2 text-xs">
+                            <h3 id="comp-technique-name" class="font-bold text-slate-900 text-sm">1. Aturan Sepertiga (Rule of Thirds)</h3>
+                            <p id="comp-technique-desc" class="text-slate-600 leading-relaxed">
+                                Membagi bingkai foto menjadi 9 kotak sama besar (3x3). Posisikan objek penting pada salah satu dari 4 titik potong atau sepanjang garis grid.
+                            </p>
+                            <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                                <strong class="text-brand-600 font-semibold">Analisis Visual Foto:</strong>
+                                <p id="comp-visual-analysis" class="text-slate-600 mt-1">
+                                    Subjek siswa diletakkan pada garis sepertiga sebelah kiri. Hal ini membuat foto terasa dinamis dan memberikan ruang pandang yang nyaman bagi pembaca.
+                                </p>
+                            </div>
+                            <div class="bg-brand-50 p-2.5 rounded-lg border border-brand-100 text-brand-900">
+                                <strong>Penggunaan Terbaik:</strong> <span id="comp-technique-usage">Sangat baik untuk foto profile siswa/guru, wawancara, membaca di perpustakaan, atau liputan harian.</span>
+                            </div>
+                        </div>
+
+                        <!-- Caption Practice Box -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                            <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5">
+                                <i class="fa-solid fa-pen-fancy text-brand-600"></i> Latihan Membuat Caption Foto
+                            </h4>
+                            <textarea id="user-caption" rows="2" placeholder="Tulis caption foto lengkap (Siapa, Apa kegiatan, Di mana)..." class="w-full text-xs p-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500"></textarea>
+                            <button onclick="evalCaption()" class="bg-brand-600 hover:bg-brand-700 text-white font-bold px-4 py-2 rounded-lg text-xs transition-all w-full sm:w-auto">
+                                Evaluasi Caption
+                            </button>
+                            <div id="caption-feedback" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-cover" class="tab-content space-y-6 hidden">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Modul 3: Studio Desain Sampul Majalah</h2>
+                    <p class="text-slate-600 text-sm">Simulasi merancang tata letak (layout) dan visual sampul depan majalah sekolah.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 items-start">
+                    <!-- Form Controls -->
+                    <div class="space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200 text-xs">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Nama Majalah Sekolah:</label>
+                            <input type="text" id="input-mag-title" value="MAGAZINE SMPN 2" oninput="updateCover()" class="w-full p-2.5 rounded-lg border border-slate-300 font-bold focus:ring-2 focus:ring-brand-500">
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Headline Utama (Berita Utama):</label>
+                            <input type="text" id="input-headline" value="Inovasi Belajar & Prestasi Siswa Robatal" oninput="updateCover()" class="w-full p-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500">
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Edisi & Tahun:</label>
+                            <input type="text" id="input-edition" value="Edisi Perdana • Mei 2026" oninput="updateCover()" class="w-full p-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500">
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Gambar Latar Sampul:</label>
+                            <select id="select-bg" onchange="updateCover()" class="w-full p-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500">
+                                <option value="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80">Siswa Diskusi Kelompok</option>
+                                <option value="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80">Upacara & Kegiatan Sekolah</option>
+                                <option value="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80">Gedung & Koridor Sekolah</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Warna Judul Utama:</label>
+                            <div class="flex gap-2">
+                                <button onclick="setThemeColor('yellow')" class="w-8 h-8 rounded-full bg-yellow-400 border-2 border-white shadow-sm"></button>
+                                <button onclick="setThemeColor('cyan')" class="w-8 h-8 rounded-full bg-cyan-400 border-2 border-white shadow-sm"></button>
+                                <button onclick="setThemeColor('emerald')" class="w-8 h-8 rounded-full bg-emerald-400 border-2 border-white shadow-sm"></button>
+                                <button onclick="setThemeColor('rose')" class="w-8 h-8 rounded-full bg-rose-400 border-2 border-white shadow-sm"></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Magazine Cover Canvas/Preview -->
+                    <div class="flex justify-center">
+                        <div class="relative w-full max-w-sm aspect-[3/4] bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border-4 border-slate-800 flex flex-col justify-between p-6">
+                            <img id="cover-bg-img" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" class="absolute inset-0 w-full h-full object-cover opacity-80 pointer-events-none">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent pointer-events-none"></div>
+
+                            <!-- Header Masthead -->
+                            <div class="relative z-10 text-center space-y-1">
+                                <span id="preview-edition" class="bg-slate-900/80 backdrop-blur-md text-amber-300 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-slate-700 inline-block uppercase">Edisi Perdana • Mei 2026</span>
+                                <h2 id="preview-mag-title" class="text-2xl font-black text-yellow-400 tracking-wider uppercase drop-shadow-md">MAGAZINE SMPN 2</h2>
+                                <p class="text-[10px] text-slate-200 tracking-widest uppercase font-medium">UPTD SMPN 2 ROBATAL</p>
+                            </div>
+
+                            <!-- Bottom Headline -->
+                            <div class="relative z-10 space-y-2">
+                                <span class="bg-brand-600 text-white text-[9px] font-extrabold px-2 py-0.5 rounded uppercase">LAPORAN UTAMA</span>
+                                <h3 id="preview-headline" class="text-lg font-extrabold text-white leading-tight drop-shadow-md">Inovasi Belajar & Prestasi Siswa Robatal</h3>
+                                <p class="text-[11px] text-slate-300 line-clamp-2">Menguak semangat belajar generasi muda UPTD SMPN 2 Robatal dalam mengukir karya dan prestasi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-workflow" class="tab-content space-y-6 hidden">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Modul 4: Alur Kerja Redaksi Majalah Sekolah</h2>
+                    <p class="text-slate-600 text-sm">Panduan langkah demi langkah penerbitan majalah dari perencanaan hingga cetak.</p>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="space-y-2">
+                    <div class="flex justify-between text-xs font-bold text-slate-700">
+                        <span id="workflow-status-text">Kemajuan Alur Kerja: 0 / 5 Langkah Selesai</span>
+                    </div>
+                    <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden">
+                        <div id="workflow-progress-bar" class="bg-brand-600 h-full w-0 transition-all duration-300"></div>
+                    </div>
+                </div>
+
+                <!-- Step Checklists -->
+                <div id="workflow-steps" class="space-y-3 text-xs sm:text-sm">
+                    <label class="flex items-start gap-3 p-4 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 cursor-pointer transition-all">
+                        <input type="checkbox" onchange="checkWorkflowProgress()" class="mt-1 w-4 h-4 text-brand-600 rounded">
+                        <div>
+                            <strong class="text-slate-800 block">Langkah 1: Rapat Perencanaan & Pembagian Rubrik</strong>
+                            <p class="text-slate-600 text-xs">Menentukan tema utama edisi, daftar berita, wawancara, serta pembagian tugas reporter dan fotografer.</p>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-3 p-4 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 cursor-pointer transition-all">
+                        <input type="checkbox" onchange="checkWorkflowProgress()" class="mt-1 w-4 h-4 text-brand-600 rounded">
+                        <div>
+                            <strong class="text-slate-800 block">Langkah 2: Peliputan & Wawancara Lapangan</strong>
+                            <p class="text-slate-600 text-xs">Tim jurnalistik mengumpulkan berita, mengambil foto berkualitas, dan mewawancarai narasumber.</p>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-3 p-4 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 cursor-pointer transition-all">
+                        <input type="checkbox" onchange="checkWorkflowProgress()" class="mt-1 w-4 h-4 text-brand-600 rounded">
+                        <div>
+                            <strong class="text-slate-800 block">Langkah 3: Penyuntingan (Editing) Naskah</strong>
+                            <p class="text-slate-600 text-xs">Penyunting memeriksa ejaan, tata bahasa, kelengkapan 5W+1H, serta keselarasan karya puisi/cerpen.</p>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-3 p-4 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 cursor-pointer transition-all">
+                        <input type="checkbox" onchange="checkWorkflowProgress()" class="mt-1 w-4 h-4 text-brand-600 rounded">
+                        <div>
+                            <strong class="text-slate-800 block">Langkah 4: Tata Letak & Desain Grafis (Layouting)</strong>
+                            <p class="text-slate-600 text-xs">Desainer merancang tata letak halaman, memasukkan foto, dan mengatur estetika sampul majalah.</p>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-3 p-4 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 cursor-pointer transition-all">
+                        <input type="checkbox" onchange="checkWorkflowProgress()" class="mt-1 w-4 h-4 text-brand-600 rounded">
+                        <div>
+                            <strong class="text-slate-800 block">Langkah 5: Cetak & Publikasi Digital</strong>
+                            <p class="text-slate-600 text-xs">Proses proofreading akhir sebelum dicetak atau diunggah dalam format majalah digital (PDF/Flipbook).</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-quiz" class="tab-content space-y-6 hidden">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Modul 5: Evaluasi & Sertifikat Kelulusan</h2>
+                    <p class="text-slate-600 text-sm">Isi nama lengkap Anda, jawab soal evaluasi dasar, dan dapatkan sertifikat digital.</p>
+                </div>
+
+                <form onsubmit="submitQuiz(event)" class="space-y-6 text-xs sm:text-sm">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <label class="block font-bold text-slate-800 mb-1">Nama Lengkap Calon Redaksi Siswa:</label>
+                        <input type="text" id="student-name" required placeholder="Masukkan nama lengkap Anda..." class="w-full p-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500">
+                    </div>
+
+                    <!-- Quiz Questions -->
+                    <div class="space-y-4">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                            <p class="font-bold text-slate-800">1. Unsur berita yang menjelaskan alasan/latar belakang terjadinya suatu peristiwa adalah...</p>
+                            <div class="space-y-1 text-xs">
+                                <label class="block"><input type="radio" name="q1" value="A" required> A. What</label>
+                                <label class="block"><input type="radio" name="q1" value="B"> B. Why</label>
+                                <label class="block"><input type="radio" name="q1" value="C"> C. Where</label>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                            <p class="font-bold text-slate-800">2. Pada teknik komposisi fotografi "Aturan Sepertiga", subjek utama diletakkan pada...</p>
+                            <div class="space-y-1 text-xs">
+                                <label class="block"><input type="radio" name="q2" value="A" required> A. Titik potong atau sepanjang garis grid 3x3</label>
+                                <label class="block"><input type="radio" name="q2" value="B"> B. Pojok paling bawah di luar bingkai</label>
+                                <label class="block"><input type="radio" name="q2" value="C"> C. Tempat yang gelap tanpa cahaya</label>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                            <p class="font-bold text-slate-800">3. Rima akhir yang baku pada penulisan bait pantun adalah...</p>
+                            <div class="space-y-1 text-xs">
+                                <label class="block"><input type="radio" name="q3" value="A" required> A. A-A-A-A</label>
+                                <label class="block"><input type="radio" name="q3" value="B"> B. A-B-A-B</label>
+                                <label class="block"><input type="radio" name="q3" value="C"> C. A-A-B-B</label>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                            <p class="font-bold text-slate-800">4. Tahap penyuntingan (editing) naskah pada alur kerja redaksi bertujuan untuk...</p>
+                            <div class="space-y-1 text-xs">
+                                <label class="block"><input type="radio" name="q4" value="A" required> A. Memeriksa ejaan, kelengkapan informasi, dan tata bahasa</label>
+                                <label class="block"><input type="radio" name="q4" value="B"> B. Menjual majalah ke masyarakat luas</label>
+                                <label class="block"><input type="radio" name="q4" value="C"> C. Membeli kamera baru untuk fotografer</label>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                            <p class="font-bold text-slate-800">5. Dua baris awal pada setiap bait pantun berfungsi sebagai...</p>
+                            <div class="space-y-1 text-xs">
+                                <label class="block"><input type="radio" name="q5" value="A" required> A. Isi utama pantun</label>
+                                <label class="block"><input type="radio" name="q5" value="B"> B. Sampiran / Pengantar</label>
+                                <label class="block"><input type="radio" name="q5" value="C"> C. Judul cerita</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 px-6 rounded-xl transition-all text-xs sm:text-sm w-full">
+                        Kirim Jawaban & Selesaikan Evaluasi
+                    </button>
+                </form>
+
+                <!-- Certificate Result Section -->
+                <div id="certificate-result" class="hidden space-y-4 border-t border-slate-200 pt-6">
+                    <div class="bg-emerald-50 text-emerald-800 p-4 rounded-xl border border-emerald-200 text-center">
+                        <i class="fa-solid fa-circle-check text-2xl mb-1 text-emerald-600"></i>
+                        <h3 class="font-bold text-base">Selamat! Anda Telah Menyelesaikan Evaluasi</h3>
+                        <p id="quiz-score-text" class="text-xs mt-1">Nilai Hasil Evaluasi: 100 / 100</p>
+                    </div>
+
+                    <div class="flex flex-col items-center space-y-3">
+                        <canvas id="cert-canvas" width="700" height="480" class="max-w-full h-auto rounded-xl shadow-lg border border-slate-300"></canvas>
+                        <button onclick="downloadCert()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-5 rounded-xl text-xs transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-download"></i> Unduh Sertifikat Digital (PNG)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 text-xs py-6 mt-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
+            <p class="font-semibold text-slate-200 flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-code text-brand-400"></i> Disusun & Didevelop oleh: <span class="text-brand-400 font-bold">Jamaluddin</span> | Guru UPTD SMPN 2 Robatal
+            </p>
+            <p>© 2026 Media Pembelajaran Interaktif Majalah Sekolah - UPTD SMPN 2 Robatal</p>
+            <p class="text-slate-500">Didesain khusus untuk pelatihan dan pembekalan calon tim redaksi siswa.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tab Navigation Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('active-tab');
+                el.classList.add('text-slate-300');
+            });
+
+            const targetTab = document.getElementById('tab-' + tabId);
+            const activeBtn = document.getElementById('nav-' + tabId);
+            
+            if (targetTab) targetTab.classList.remove('hidden');
+            if (activeBtn) {
+                activeBtn.classList.add('active-tab');
+                activeBtn.classList.remove('text-slate-300');
+            }
+        }
+
+        // Sub-Tab Navigation for Module 1
+        function switchWritingSubTab(subId) {
+            document.querySelectorAll('.writing-sub-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.writing-sub-btn').forEach(el => {
+                el.classList.remove('active-subtab');
+                el.classList.add('bg-slate-100', 'text-slate-700');
+            });
+
+            const targetSub = document.getElementById('writing-sub-' + subId);
+            const activeSub = document.getElementById('subnav-' + subId);
+            
+            if (targetSub) targetSub.classList.remove('hidden');
+            if (activeSub) {
+                activeSub.classList.add('active-subtab');
+                activeSub.classList.remove('bg-slate-100', 'text-slate-700');
+            }
+        }
+
+        // Module 1: 5W1H Checker
+        function check5W(type, text) {
+            const feedback = document.getElementById('writing-feedback');
+            if (!feedback) return;
+            
+            feedback.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-blue-100', 'text-blue-800');
+            
+            const map = {
+                'who': 'WHO (Siapa): Pelaku utama berita.',
+                'what': 'WHAT (Apa): Peristiwa/kegiatan utama.',
+                'when': 'WHEN (Kapan): Waktu pelaksanaan.',
+                'where': 'WHERE (Di mana): Tempat kejadian.',
+                'why': 'WHY (Mengapa): Latar belakang/tujuan kegiatan.',
+                'how': 'HOW (Bagaimana): Proses atau cara pelaksanaan kegiatan.'
+            };
+
+            feedback.classList.add('bg-emerald-100', 'text-emerald-800');
+            feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> <strong>Benar!</strong> "${text}" adalah unsur <strong>${map[type] || type}</strong>`;
+        }
+
+        // Module 1: Defensive Puisi Generator Logic
+        function generatePoem() {
+            const themeEl = document.getElementById('poem-theme');
+            const dictionEl = document.getElementById('poem-diction');
+            const titleEl = document.getElementById('poem-title');
+            const bodyEl = document.getElementById('poem-body');
+
+            // Defensive check to avoid null reading errors
+            if (!themeEl || !dictionEl || !titleEl || !bodyEl) return;
+
+            const theme = themeEl.value;
+            const diction = dictionEl.value;
+
+            const poemDatabase = {
+                sekolah: {
+                    title: "Langkah di SMPN 2 Robatal",
+                    pagi: [
+                        "Mentari pagi menyapa gerbang UPTD SMPN 2 Robatal,",
+                        "Angin berbisik lembut membawa riak semangat,",
+                        "Langkah kaki berderap menapak lorong ilmu,",
+                        "Menyongsong cita-cita nan tinggi menjulang."
+                    ],
+                    semangat: [
+                        "Langkah berani membelah gulita masa depan,",
+                        "Pelita ilmu membakar semangat di dada,",
+                        "Di bangku UPTD SMPN 2 Robatal kita berjuang,",
+                        "Merajut asa menjadi karya yang membanggakan."
+                    ],
+                    kenangan: [
+                        "Tawa ceria bergema di sudut kelas tercinta,",
+                        "Jejak-jejak emas terukir indah dalam kenangan,",
+                        "Setiap sudut sekolah menyimpan kisah bersama,",
+                        "Menjadi bekal melangkah menuju masa depan."
+                    ]
+                },
+                guru: {
+                    title: "Pelita di Ujung Kapur",
+                    pagi: [
+                        "Mentari pagi membiaskan ketulusan di raut wajahmu,",
+                        "Angin berbisik mengiringi setiap petuah bijak,",
+                        "Dengan sabar engkau menuntun pena di jemari kami,",
+                        "Menerangi jalan gulita menuju terang ilmu."
+                    ],
+                    semangat: [
+                        "Pelita ilmu yang engkau nyalakan tak pernah padam,",
+                        "Langkah berani engkau tanamkan dalam jiwa kami,",
+                        "Terima kasih guru, pahlawan tanpa tanda jasa,",
+                        "Bimbinganmu mengobarkan asa menggapai mimpi."
+                    ],
+                    kenangan: [
+                        "Ukiran kata bijakmu tersimpan abadi di hati,",
+                        "Jejak-jejak emas pengabdianmu takkan pernah pudar,",
+                        "Senyum hangatmu penawar ragu saat kami belajar,",
+                        "Doa dan jasamu mengiringi sepanjang hayat."
+                    ]
+                },
+                sahabat: {
+                    title: "Sahabat Bangku Kelas",
+                    pagi: [
+                        "Fajar menyingsing menyambut langkah kita bersama,",
+                        "Angin berbisik menyampaikan tawa di lorong kelas,",
+                        "Berjalan seiring mengarungi indahnya masa SMP,",
+                        "Saling menopang dalam setiap impian."
+                    ],
+                    semangat: [
+                        "Langkah berani kita ayunkan berdua tanpa ragu,",
+                        "Semangat membara melompati setiap rintangan,",
+                        "Bersamamu sahabat, jalan berliku terasa ringan,",
+                        "Kita ukir prestasi di bumi Robatal tercinta."
+                    ],
+                    kenangan: [
+                        "Tawa ceria dan suka duka terukir bersama,",
+                        "Jejak-jejak emas persahabatan takkan terlupakan,",
+                        "Meski waktu terus berlalu dan usia bertambah,",
+                        "Kenangan manis di sekolah ini selalu abadi."
+                    ]
+                }
+            };
+
+            const selectedTheme = poemDatabase[theme] || poemDatabase['sekolah'];
+            const lines = selectedTheme[diction] || selectedTheme['pagi'];
+
+            titleEl.innerText = `"${selectedTheme.title}"`;
+            bodyEl.innerHTML = lines.map(line => `<p>${line}</p>`).join('');
+        }
+
+        // Module 1: Pantun Game Logic
+        function checkPantunOption(option) {
+            const feedback = document.getElementById('pantun-game-feedback');
+            if (!feedback) return;
+
+            feedback.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+
+            if (option === 1) {
+                feedback.classList.add('bg-emerald-100', 'text-emerald-800');
+                feedback.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> <strong>Tepat Sekali!</strong> Rima A-B-A-B terpelihara sempurna: "pantai" [ai] berpasangan dengan "pandai" [ai], dan "rambutan" [an] berpasangan dengan "berprestasi" [i] / "harapan" [an].';
+            } else {
+                feedback.classList.add('bg-rose-100', 'text-rose-800');
+                feedback.innerHTML = '<i class="fa-solid fa-circle-xmark mr-1"></i> <strong>Kurang Tepat!</strong> Perhatikan rima bunyi konsonan/vokal akhir agar sesuai dengan rumus A-B-A-B.';
+            }
+        }
+
+        // Module 1: Cerpen Outline Generator
+        function generateStoryOutline() {
+            const heroInput = document.getElementById('story-hero');
+            const conflictSelect = document.getElementById('story-conflict');
+            const resultBox = document.getElementById('story-outline-result');
+            const resultText = document.getElementById('story-outline-text');
+
+            if (!heroInput || !conflictSelect || !resultBox || !resultText) return;
+
+            const hero = heroInput.value.trim() || 'Siswa';
+            const conflict = conflictSelect.value;
+
+            let scenario = "";
+            if (conflict === 'buku') {
+                scenario = `<strong>Awal:</strong> ${hero} duduk di kelas SMPN 2 Robatal siap menghadapi ujian.<br>` +
+                           `<strong>Konflik:</strong> Tiba-tiba ${hero} menyadari buku catatan paling pentingnya hilang!<br>` +
+                           `<strong>Klimaks:</strong> Sahabatnya membantu mencari keliling perpustakaan hingga akhirnya ditemukan di meja laboratorium.<br>` +
+                           `<strong>Penyelesaian & Amanat:</strong> ${hero} belajar pentingnya merapikan alat tulis dan saling tolong-menolong antar teman.`;
+            } else if (conflict === 'lomba') {
+                scenario = `<strong>Awal:</strong> ${hero} terpilih mewakili UPTD SMPN 2 Robatal dalam ajang kompetisi sains.<br>` +
+                           `<strong>Konflik:</strong> Rasa gugup dan tidak percaya diri membuat ${hero} ingin mundur.<br>` +
+                           `<strong>Klimaks:</strong> Guru pembimbing memberikan semangat pantang menyerah.<br>` +
+                           `<strong>Penyelesaian & Amanat:</strong> ${hero} berhasil tampil percaya diri dan membawa pulang piala kebanggaan sekolah.`;
+            } else {
+                scenario = `<strong>Awal:</strong> ${hero} dan sahabatnya selalu pergi ke kantin bersama setiap jam istirahat.<br>` +
+                           `<strong>Konflik:</strong> Terjadi salah paham kecil karena sebuah kesalahpahaman tugas kelompok.<br>` +
+                           `<strong>Klimaks:</strong> Mereka duduk berdua di bawah pohon taman sekolah untuk jujur menyampaikan perasaan.<br>` +
+                           `<strong>Penyelesaian & Amanat:</strong> Persahabatan mereka menjadi semakin erat berkat komunikasi yang jujur.`;
+            }
+
+            resultText.innerHTML = scenario;
+            resultBox.classList.remove('hidden');
+        }
+
+        // Module 2 Photography Logic
+        const compositionData = {
+            thirds: {
+                badge: 'Aturan Sepertiga (Thirds)',
+                title: 'Siswa Belajar Mandiri di Perpustakaan',
+                img: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80',
+                focalPos: { top: '33%', left: '33%' },
+                analysis: 'Subjek siswa diletakkan pada garis sepertiga sebelah kiri. Hal ini membuat foto terasa dinamis dan memberikan ruang pandang yang nyaman bagi pembaca.',
+                techName: '1. Aturan Sepertiga (Rule of Thirds)',
+                techDesc: 'Membagi bingkai foto menjadi 9 kotak sama besar (3x3). Posisikan objek penting pada salah satu dari 4 titik potong atau sepanjang garis grid.',
+                usage: 'Sangat baik untuk foto profile siswa/guru, wawancara, membaca di perpustakaan, atau liputan harian.'
+            },
+            leading: {
+                badge: 'Garis Pengarah (Leading Lines)',
+                title: 'Lorong dan Koridor Sekolah UPTD SMPN 2 Robatal',
+                img: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80',
+                focalPos: { top: '50%', left: '50%' },
+                analysis: 'Garis arsitektur gedung dan koridor mengarahkan pandangan pembaca secara alami menuju pusat foto tempat siswa berjalan.',
+                techName: '2. Garis Pengarah (Leading Lines)',
+                techDesc: 'Memanfaatkan garis tegak, mendatar, atau diagonal (seperti lorong, pagar, tangga, garis lapangan) untuk menuntun mata pembaca langsung ke subjek utama.',
+                usage: 'Cocok untuk liputan suasana lingkungan sekolah, fasilitas baru, pameran di koridor, atau pariwisata edukasi.'
+            },
+            framing: {
+                badge: 'Bingkai Alami (Framing)',
+                title: 'Diskusi Kelompok dari Balik Jendela Kelas',
+                img: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80',
+                focalPos: { top: '45%', left: '55%' },
+                analysis: 'Garis bingkai pintu/jendela mengurung subjek utama di tengah. Memberikan efek kedalaman (depth of field) dan suasana autentik.',
+                techName: '3. Bingkai Alami (Natural Framing)',
+                techDesc: 'Menggunakan elemen di sekitar objek (pintu, jendela, celah dedaunan, atau lengkungan tangan) sebagai bingkai alami untuk memfokuskan perhatian pada objek.',
+                usage: 'Sangat menarik untuk foto suasana kelas dari luar, wawancara kandidat OSIS, atau kegiatan laboratorium.'
+            },
+            symmetry: {
+                badge: 'Simetri & Keseimbangan',
+                title: 'Upacara Bendera & Barisan Siswa Sekolah',
+                img: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80',
+                focalPos: { top: '40%', left: '50%' },
+                analysis: 'Keseimbangan bentuk kiri dan kanan memperlihatkan kerapian dan keteraturan suasana kelas/upacara secara berwibawa.',
+                techName: '4. Simetri & Keseimbangan (Symmetry)',
+                techDesc: 'Penataan elemen foto dengan komposisi seimbang di kedua sisi (kiri-kanan atau atas-bawah) untuk menciptakan kesan formal dan teratur.',
+                usage: 'Sangat pas untuk foto formal kelulusan, barisan upacara bendera, gedung utama sekolah, atau foto bersama tim.'
+            },
+            closeup: {
+                badge: 'Fokus Detail (Close-Up)',
+                title: 'Aktivitas Penulisan Karya & Ekstrakulikuler',
+                img: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80',
+                focalPos: { top: '50%', left: '50%' },
+                analysis: 'Mengambil jarak dekat menyorot jemari dan pena saat merangkai tulisan. Menimbulkan emosi mendalam dan kejelasan aksi.',
+                techName: '5. Fokus Detail (Close-Up / Action Shot)',
+                techDesc: 'Memfoto bagian spesifik dari jarak dekat (misal: piala, jemari memegang piala, eksperimen sains) untuk menonjolkan detail cerita.',
+                usage: 'Ideal untuk rubrik karya siswa, eksperimen sains, hasil lukisan, atau aksi penerimaan piala kejuaraan.'
+            }
+        };
+
+        let currentCompKey = 'thirds';
+
+        function selectComposition(key) {
+            if (!compositionData[key]) return;
+            currentCompKey = key;
+            const data = compositionData[key];
+
+            document.querySelectorAll('.comp-btn').forEach(btn => {
+                btn.className = 'comp-btn bg-slate-100 hover:bg-slate-200 text-slate-700 p-3 rounded-xl text-xs font-bold transition-all text-center flex flex-col items-center gap-1.5';
+            });
+            const activeBtn = document.getElementById('btn-comp-' + key);
+            if (activeBtn) {
+                activeBtn.className = 'comp-btn bg-brand-600 text-white p-3 rounded-xl text-xs font-bold transition-all text-center flex flex-col items-center gap-1.5 shadow-sm';
+            }
+
+            const badge = document.getElementById('comp-badge');
+            const title = document.getElementById('comp-photo-title');
+            const sample = document.getElementById('photo-sample');
+            const analysis = document.getElementById('comp-visual-analysis');
+            const techName = document.getElementById('comp-technique-name');
+            const techDesc = document.getElementById('comp-technique-desc');
+            const techUsage = document.getElementById('comp-technique-usage');
+
+            if (badge) badge.innerText = data.badge;
+            if (title) title.innerText = data.title;
+            if (sample) sample.src = data.img;
+            if (analysis) analysis.innerText = data.analysis;
+            if (techName) techName.innerText = data.techName;
+            if (techDesc) techDesc.innerText = data.techDesc;
+            if (techUsage) techUsage.innerText = data.usage;
+
+            const marker = document.getElementById('focal-point-marker');
+            if (marker) {
+                marker.style.top = data.focalPos.top;
+                marker.style.left = data.focalPos.left;
+            }
+
+            const feedback = document.getElementById('caption-feedback');
+            if (feedback) feedback.classList.add('hidden');
+        }
+
+        function toggleGrid() {
+            const grid = document.getElementById('grid-overlay');
+            const marker = document.getElementById('focal-point-marker');
+            const btnText = document.getElementById('grid-btn-text');
+            
+            if (!grid || !marker || !btnText) return;
+
+            grid.classList.toggle('hidden');
+            marker.classList.toggle('hidden');
+
+            if (grid.classList.contains('hidden')) {
+                btnText.innerText = 'Tampilkan Grid';
+            } else {
+                btnText.innerText = 'Sembunyikan Grid';
+            }
+        }
+
+        function evalCaption() {
+            const input = document.getElementById('user-caption');
+            const feedback = document.getElementById('caption-feedback');
+            if (!input || !feedback) return;
+
+            const text = input.value.trim();
+            feedback.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-amber-100', 'text-amber-800');
+
+            if (text.length < 15) {
+                feedback.classList.add('bg-amber-100', 'text-amber-800');
+                feedback.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1"></i> Caption terlalu pendek! Masukkan minimal nama pelaku, kegiatan, dan lokasi foto ' + compositionData[currentCompKey].title + '.';
+            } else {
+                feedback.classList.add('bg-emerald-100', 'text-emerald-800');
+                feedback.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> <strong>Bagus Sekali!</strong> Caption foto untuk komposisi ' + compositionData[currentCompKey].badge + ' sudah sangat informatif.';
+            }
+        }
+
+        // Module 3 Cover Designer Logic
+        function updateCover() {
+            const titleInput = document.getElementById('input-mag-title');
+            const headlineInput = document.getElementById('input-headline');
+            const editionInput = document.getElementById('input-edition');
+            const bgSelect = document.getElementById('select-bg');
+
+            const magTitle = document.getElementById('preview-mag-title');
+            const headline = document.getElementById('preview-headline');
+            const edition = document.getElementById('preview-edition');
+            const bgImg = document.getElementById('cover-bg-img');
+
+            if (magTitle && titleInput) magTitle.innerText = titleInput.value || 'MAJALAH SEKOLAH';
+            if (headline && headlineInput) headline.innerText = headlineInput.value || 'Judul Headline Utama';
+            if (edition && editionInput) edition.innerText = editionInput.value || 'Edisi Perdana';
+            if (bgImg && bgSelect) bgImg.src = bgSelect.value;
+        }
+
+        function setThemeColor(color) {
+            const titleEl = document.getElementById('preview-mag-title');
+            if (!titleEl) return;
+            titleEl.className = 'text-2xl font-black tracking-wider uppercase drop-shadow-md';
+            
+            if (color === 'yellow') titleEl.classList.add('text-yellow-400');
+            if (color === 'cyan') titleEl.classList.add('text-cyan-400');
+            if (color === 'emerald') titleEl.classList.add('text-emerald-400');
+            if (color === 'rose') titleEl.classList.add('text-rose-400');
+        }
+
+        // Module 4 Workflow Checklist Logic
+        function checkWorkflowProgress() {
+            const checkboxes = document.querySelectorAll('#workflow-steps input[type="checkbox"]');
+            const progressBar = document.getElementById('workflow-progress-bar');
+            const statusText = document.getElementById('workflow-status-text');
+
+            if (!checkboxes.length || !progressBar || !statusText) return;
+
+            let checkedCount = 0;
+            checkboxes.forEach(cb => { if (cb.checked) checkedCount++; });
+
+            const percentage = (checkedCount / checkboxes.length) * 100;
+            progressBar.style.width = percentage + '%';
+            statusText.innerText = `Kemajuan Alur Kerja: ${checkedCount} / ${checkboxes.length} Langkah Selesai`;
+        }
+
+        // Module 5 Quiz & Canvas Certificate Generation
+        function submitQuiz(e) {
+            e.preventDefault();
+            const answers = { q1: 'B', q2: 'A', q3: 'B', q4: 'A', q5: 'B' };
+            let score = 0;
+
+            for (let key in answers) {
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                if (selected && selected.value === answers[key]) {
+                    score += 20;
+                }
+            }
+
+            const nameInput = document.getElementById('student-name');
+            const studentName = nameInput ? nameInput.value : 'Siswa Redaksi';
+
+            const scoreText = document.getElementById('quiz-score-text');
+            const certBox = document.getElementById('certificate-result');
+
+            if (scoreText) scoreText.innerText = `Nilai Hasil Evaluasi: ${score} / 100`;
+            if (certBox) certBox.classList.remove('hidden');
+
+            generateCertificate(studentName, score);
+        }
+
+        function generateCertificate(name, score) {
+            const canvas = document.getElementById('cert-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            // Background
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Border Frame
+            ctx.strokeStyle = '#0284c7';
+            ctx.lineWidth = 12;
+            ctx.strokeRect(15, 15, canvas.width - 30, canvas.height - 30);
+
+            ctx.strokeStyle = '#0c2a4a';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(25, 25, canvas.width - 50, canvas.height - 50);
+
+            // Header Text
+            ctx.fillStyle = '#0c2a4a';
+            ctx.font = 'bold 22px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('SERTIFIKAT KELULUSAN PEMBEKALAN', canvas.width / 2, 80);
+
+            ctx.fillStyle = '#0284c7';
+            ctx.font = 'bold 15px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('TIM REDAKSI MAJALAH SEKOLAH - UPTD SMPN 2 ROBATAL', canvas.width / 2, 110);
+
+            // Body Text
+            ctx.fillStyle = '#475569';
+            ctx.font = '14px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('Diberikan secara terhormat kepada:', canvas.width / 2, 170);
+
+            // Student Name
+            ctx.fillStyle = '#0c2a4a';
+            ctx.font = 'extrabold 26px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(name.toUpperCase(), canvas.width / 2, 215);
+
+            // Content Description
+            ctx.fillStyle = '#334155';
+            ctx.font = '13px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(`Telah Lulus Pembekalan Jurnalistik, Puisi, Pantun, Cerpen, & Desain Majalah`, canvas.width / 2, 260);
+            ctx.fillText(`dengan Nilai Evaluasi: ${score}/100`, canvas.width / 2, 285);
+
+            // Footer Date and Signature Placeholder
+            ctx.fillStyle = '#64748b';
+            ctx.font = '12px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('Robatal, Sampang, Jawa Timur', canvas.width / 2, 360);
+            
+            ctx.fillStyle = '#0c2a4a';
+            ctx.font = 'bold 13px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('Pembina Tim Majalah UPTD SMPN 2 Robatal', canvas.width / 2, 420);
+        }
+
+        function downloadCert() {
+            const canvas = document.getElementById('cert-canvas');
+            if (!canvas) return;
+            const link = document.createElement('a');
+            link.download = 'Sertifikat-Tim-Majalah-SMPN2Robatal.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // Safe Initialization on DOM Content Loaded
+        window.addEventListener('DOMContentLoaded', () => {
+            generatePoem();
+            selectComposition('thirds');
+        });
+    </script>
+</body>
+</html>
